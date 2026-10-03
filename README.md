@@ -1,22 +1,24 @@
-# Bus Buddy 🚌
+# Bus Bro 🚌
 
-A tiny pixel friend for the very familiar question: **“Do I have time, or should I put my shoes on?”**
+A tiny pixel friend so I don't have to look at my phone every 5 seconds ehile getting ready.
 
-Bus Buddy pairs an ESP32 and a little OLED screen with a browser companion. Pick a stop, set your walking time, and watch your buddy go from a relaxed smile to an enthusiastic “let’s go!” as your departure gets closer.
+**Do I have time, or should I put my shoes on??!!**
+
+Bus-Bro pairs an ESP32 and a little OLED screen with a browser companion. Pick a stop, set my walking time, and watch bus-bro go from a relaxed smile to an enthusiastic “let’s go!” as my departure gets closer.
 
 This is a just-for-fun electronics project: part useful gadget, part excuse to give a small screen a personality.
 
-## Meet your buddy
+## Bus-bro has:
 
 - **A face with feelings.** Different expressions for plenty of time, almost time, time to leave, and an offline connection.
-- **A countdown that includes the walk.** Add a little buffer so you can leave without the last-second scramble.
+- **A countdown that includes the walk.** Add a little buffer so I can leave without the last-second scramble.
 - **A companion in your browser.** Choose a stop, start a trip, and preview the tiny display.
-- **A playground for every mood.** Try five sample situations, including missing arrivals and going offline.
+- **A playground for every mood.** 5 sample situations, including missing arrivals and going offline.
 - **A little hardware adventure.** Breadboard wires, an ESP32, and a 128 × 64 OLED bring the character off the screen.
 
 ## Take it for a spin
 
-You can try the browser demo before plugging in any electronics. It uses fictional stops and sample arrivals, so no transit API key is needed.
+If you want to make your own bus-buddy, you can try the browser demo before plugging in any electronics. It uses fictional stops and sample arrivals, so no transit API key is needed.
 
 With Python 3.10 or newer, run this from the repository folder:
 
@@ -66,6 +68,4 @@ See [phone and service setup](docs/phone-and-service.md) for pairing and [live-d
 python3 -m unittest discover -s tests -v
 ```
 
-All **22 service tests passed**, and the firmware compiled for the reference ESP32 target. See [verification notes](docs/verification.md) for what has been tested so far.
-
-A small screen, a friendly face, and a reason to make something with your hands. 🚌
+Honestly, I just wanted to make a fun project that could maybeeeee help me out a bit hehe :D
