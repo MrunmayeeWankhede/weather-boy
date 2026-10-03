@@ -1,4 +1,4 @@
-# Your first Bus Buddy PCB
+# Your first Bus-Bro PCB
 
 ## 1. What you are going to build
 
@@ -41,7 +41,7 @@ Your workflow will be: **parts → measurements → schematic → footprints →
 
 | Quantity | Part | Why you need it |
 |---|---|---|
-| 1 | Your existing ESP32 development board | Runs Bus Buddy and Wi-Fi. Already includes its regulator, programming connector, and support circuitry. |
+| 1 | Your existing ESP32 development board | Runs Bus-Bro and Wi-Fi. Already includes its regulator, programming connector, and support circuitry. |
 | 1 | Your existing ELEGOO I²C OLED | Displays the bus information. It needs power, ground, clock, and data. |
 | 1 | [Adafruit PowerBoost 1000C — 2465](https://www.adafruit.com/product/2465) | Combines a single-cell lithium charger, power sharing, and a boost converter on one premade board. |
 | 1 | [Adafruit MAX17048 breakout — 5580](https://www.adafruit.com/product/5580) | Gives the ESP32 battery voltage and an estimated percentage over I²C. A charger LED alone cannot do this. |
@@ -163,9 +163,9 @@ Both I²C devices share GPIO21 and GPIO22. The MAX17048 uses address **0x36**; t
 1. Download the stable version from [kicad.org/download](https://www.kicad.org/download/), choosing macOS for this computer. Follow its Mac installation instructions, including the symbol and footprint libraries.
 2. Open KiCad. At first-run setup choose fresh settings and **Start with the built-in KiCad libraries**.
 3. In the Project Manager, choose **File → New Project**. In KiCad 10 choose the Default template if prompted.
-4. Name it `BusBuddyCarrier`. Keep **Create a new folder for the project** enabled.
+4. Name it `BusBroCarrier`. Keep **Create a new folder for the project** enabled.
 5. Save it inside this project's folder, for example in a new `hardware` directory.
-6. You should see `BusBuddyCarrier.kicad_pro`, `.kicad_sch`, and `.kicad_pcb`. Keep them together.
+6. You should see `BusBroCarrier.kicad_pro`, `.kicad_sch`, and `.kicad_pcb`. Keep them together.
 7. Double-click `.kicad_sch` to open the Schematic Editor.
 
 Navigation: scroll to zoom; use the mouse's middle button to pan. On a trackpad, adjust **KiCad → Preferences → Mouse and Touchpad** if needed. Most editing shortcuts act on the item under your pointer. Press **Esc twice** to leave a drawing tool.
@@ -316,7 +316,7 @@ Save a PDF using **File → Plot** with PDF selected, or the schematic print wor
 
 ## 12. Bring the footprints into the PCB Editor
 
-1. Return to the KiCad Project Manager and open `BusBuddyCarrier.kicad_pcb`.
+1. Return to the KiCad Project Manager and open `BusBroCarrier.kicad_pcb`.
 2. Choose **Tools → Update PCB from Schematic**. Review the changes, click **Update PCB**, and close the dialog.
 3. The footprints may follow the pointer as a group. Click to place them on the canvas.
 4. Fine lines connecting pads are the **ratsnest**: connections still needing copper. These lines are not manufactured traces.
@@ -423,7 +423,7 @@ Select `F.Silkscreen`, then use the text tool. Use approximately 1.0 mm text hei
 
 Add:
 
-- `Bus Buddy Carrier — Rev A`.
+- `Bus-Bro Carrier — Rev A`.
 - `ESP32 ANTENNA →` and the correct insertion orientation.
 - Each connector reference and a visible pin-1 mark.
 - J3's **actual** OLED pin order.
@@ -536,7 +536,7 @@ For any firmware upload or serial debug session, first unplug ESP32 USB if prese
 
 ## 24. Read battery percentage in software
 
-The carrier gives the ESP32 access to the gauge, but the current Bus Buddy sketch does not yet display real battery telemetry. PCB wiring alone does not add that feature.
+The carrier gives the ESP32 access to the gauge, but the current Bus-Bro sketch does not yet display real battery telemetry. PCB wiring alone does not add that feature.
 
 To test the gauge separately:
 
@@ -547,7 +547,7 @@ To test the gauge separately:
 5. Upload, open Serial Monitor at the sketch's baud rate, and read `cellVoltage()` and `cellPercent()` output.
 6. An I²C scan should detect 0x36 as well as the OLED's address. If the gauge is missing, check battery connection, J5 order, VIN, Bat, and shared ground.
 
-Later, initialize the gauge once alongside the OLED and read it periodically in Bus Buddy. Clamp displayed percentage to 0–100 and show an unavailable state for read failures. The gauge's percentage is an estimate; it is not the battery's protection system. [Adafruit Arduino guide](https://learn.adafruit.com/adafruit-max17048-lipoly-liion-fuel-gauge-and-battery-monitor/arduino)
+Later, initialize the gauge once alongside the OLED and read it periodically in Bus-Bro. Clamp displayed percentage to 0–100 and show an unavailable state for read failures. The gauge's percentage is an estimate; it is not the battery's protection system. [Adafruit Arduino guide](https://learn.adafruit.com/adafruit-max17048-lipoly-liion-fuel-gauge-and-battery-monitor/arduino)
 
 ## 25. Quick troubleshooting
 
@@ -595,4 +595,4 @@ I read KiStack's schematic, footprint, layout, PCB-review, Gerber, and export gu
 - [Selected protected battery specifications](https://www.adafruit.com/product/2011)
 - [Espressif antenna placement](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html) and [I²C configuration](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/i2c.html)
 
-The connection plan, tables, layout choices, and build sequence above are specific to this proposed Bus Buddy carrier. KiCad documentation is maintained by the KiCad Documentation Contributors; its published license options include CC BY 3.0 and GPL v3 or later.
+The connection plan, tables, layout choices, and build sequence above are specific to this proposed Bus-Bro carrier. KiCad documentation is maintained by the KiCad Documentation Contributors; its published license options include CC BY 3.0 and GPL v3 or later.

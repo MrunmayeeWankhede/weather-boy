@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
-from server.app import Buddy, InputError, Server, credentials
+from server.app import BusBro, InputError, Server, credentials
 from server.transit import DemoProvider, PRTProvider, TransitError, distance_m, normalize_predictions
 
 
@@ -32,26 +32,26 @@ class FakeProvider(DemoProvider):
         return [{"arrival_at": now + 720, "observed_at": now - (100 if self.old else 0), "kind": "live", "delayed": False}]
 
 
-class BuddyTests(unittest.TestCase):
+class BusBroTests(unittest.TestCase):
     def setUp(self):
         self.now = 1780000000.0
         self.provider = FakeProvider()
-        self.buddy = Buddy(self.provider, lambda: self.now)
+        self.bro = BusBro(self.provider, lambda: self.now)
 
     def start(self, direction="downtown", **changes):
-        return self.buddy.start({"direction": direction, "stop_id": f"demo-{direction}-0", "walk_minutes": 7, "buffer_minutes": 2, "walk_confirmed": True, **changes})
+        return self.bro.start({"direction": direction, "stop_id": f"demo-{direction}-0", "walk_minutes": 7, "buffer_minutes": 2, "walk_confirmed": True, **changes})
 
     def test_leave_arithmetic_and_cache(self):
         self.assertEqual(self.start()["leave_in_seconds"], 180)
         self.now += 10
-        self.assertEqual(self.buddy.snapshot()["leave_in_seconds"], 170)
+        self.assertEqual(self.bro.snapshot()["leave_in_seconds"], 170)
         self.assertEqual(self.provider.calls, 1)
 
     def test_offline_suppresses_departure_and_preserves_observation_time(self):
         initial = self.start()
         self.provider.fail = True
         self.now += 31
-        state = self.buddy.snapshot()
+        state = self.bro.snapshot()
         self.assertEqual(state["status"], "stale")
         self.assertIsNone(state["leave_in_seconds"])
         self.assertEqual(state["age_seconds"], 31)
@@ -68,32 +68,32 @@ class BuddyTests(unittest.TestCase):
         self.start()
         self.provider.empty = True
         self.now += 31
-        state = self.buddy.snapshot()
+        state = self.bro.snapshot()
         self.assertEqual(state["status"], "no_predictions")
         self.assertEqual(state["arrivals"], [])
         self.assertIn("may still", state["message"])
 
     def test_direction_switch_requires_separate_stop_and_walk_confirmation(self):
         self.start()
-        self.assertFalse(self.buddy.toggle()["active"])
+        self.assertFalse(self.bro.toggle()["active"])
         with self.assertRaises(InputError):
             self.start("highland", stop_id="demo-downtown-0")
         self.start("highland", walk_minutes=12)
-        self.assertEqual(self.buddy.toggle()["walk_minutes"], 7)
+        self.assertEqual(self.bro.toggle()["walk_minutes"], 7)
 
     def test_new_stop_evicts_old_stop_cache(self):
         self.start()
         self.start(stop_id="demo-downtown-1")
-        self.assertEqual(set(self.buddy.cached), {("downtown", "demo-downtown-1")})
+        self.assertEqual(set(self.bro.cached), {("downtown", "demo-downtown-1")})
 
     def test_end_and_expiry_forget_stop_data(self):
         self.start()
         self.now += 7201
-        self.assertFalse(self.buddy.snapshot()["active"])
-        self.assertEqual(self.buddy.cached, {})
+        self.assertFalse(self.bro.snapshot()["active"])
+        self.assertEqual(self.bro.cached, {})
         self.start()
-        self.buddy.end()
-        self.assertEqual(self.buddy.profiles, {})
+        self.bro.end()
+        self.assertEqual(self.bro.profiles, {})
 
     def test_reject_invalid_trip_inputs(self):
         for changes in ({"walk_confirmed": False}, {"walk_minutes": True}, {"walk_minutes": -1}, {"walk_minutes": 1.2}, {"buffer_minutes": float("nan")}, {"direction": []}):
@@ -101,16 +101,16 @@ class BuddyTests(unittest.TestCase):
                 self.start(**changes)
 
     def test_nearby_sorted_by_distance_and_no_phone_coordinates_retained(self):
-        result = self.buddy.nearby({"direction": "downtown", "lat": 40.445, "lon": -79.95})
+        result = self.bro.nearby({"direction": "downtown", "lat": 40.445, "lon": -79.95})
         self.assertEqual(result["stops"][0]["distance_m"], 0)
         self.assertNotIn("lat", result["stops"][0])
-        self.assertEqual(self.buddy.profiles, {})
-        self.assertEqual(self.buddy.nearby({"direction": "downtown", "lat": 0, "lon": 0})["stops"], [])
+        self.assertEqual(self.bro.profiles, {})
+        self.assertEqual(self.bro.nearby({"direction": "downtown", "lat": 0, "lon": 0})["stops"], [])
 
     def test_invalid_coordinates_and_no_guessed_walk(self):
         for value in (91, None, float("nan"), "40", True):
             with self.subTest(value=value), self.assertRaises(InputError):
-                self.buddy.nearby({"direction": "downtown", "lat": value, "lon": -79.95})
+                self.bro.nearby({"direction": "downtown", "lat": value, "lon": -79.95})
         self.assertEqual(distance_m(40, -80, 40, -80), 0)
 
 
@@ -154,7 +154,7 @@ class PredictionTests(unittest.TestCase):
 class HTTPTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = Server(("127.0.0.1", 0), Buddy(DemoProvider()), {"owner_token": "test-owner", "device_token": "test-device"})
+        cls.server = Server(("127.0.0.1", 0), BusBro(DemoProvider()), {"owner_token": "test-owner", "device_token": "test-device"})
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()
 
@@ -208,9 +208,9 @@ class HTTPTests(unittest.TestCase):
     def test_static_allowlist_and_security_headers(self):
         status, body, headers = self.request("/")
         self.assertEqual(status, 200)
-        self.assertIn(b"Bus Buddy", body)
+        self.assertIn(b"Bus-Bro", body)
         self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
-        self.assertEqual(self.request("/.busbuddy/credentials.json")[0], 404)
+        self.assertEqual(self.request("/.bus-bro/credentials.json")[0], 404)
         self.assertEqual(self.request("/../server/app.py")[0], 404)
 
     def test_malformed_direction_is_client_error(self):

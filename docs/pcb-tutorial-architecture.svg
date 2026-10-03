@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="760" viewBox="0 0 1040 760" role="img" aria-labelledby="title desc">
-<title id="title">Bus Buddy carrier: power and I2C connections</title>
+<title id="title">Bus-Bro carrier: power and I2C connections</title>
 <desc id="desc">A protected battery connects to PowerBoost. Its 5.2 volt output goes through removable jumper JP1 to the ESP32 5 volt input. ESP32 3.3 volts supplies the OLED and gauge logic. PowerBoost BAT connects to the gauge Bat pin. All grounds are common. GPIO21 and GPIO22 connect in parallel to OLED and gauge SDA and SCL.</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8" fill="#d26230"/></marker><style>text{font-family:Arial,sans-serif;fill:#16302b}.title{font-size:27px;font-weight:700}.head{font-size:18px;font-weight:700}.small{font-size:15px}.note{font-size:16px;fill:#52645e}.box{fill:white;stroke:#94ada3;stroke-width:1.6}.power{fill:none;stroke:#d26230;stroke-width:3;marker-end:url(#arrow)}.sda{fill:none;stroke:#007c91;stroke-width:3}.scl{fill:none;stroke:#6d57a0;stroke-width:3}</style></defs>
 <rect width="1040" height="760" rx="20" fill="#f3f6ef"/>

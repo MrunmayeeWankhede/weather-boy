@@ -2,7 +2,7 @@ REJECTED DRAFT PROMPT: its output had incorrect wire paths. Use wiring-image-fin
 Generation method: built-in image_gen tool.
 
 Use case: scientific-educational
-Asset type: beginner electronics breadboard wiring illustration for the Bus Buddy ESP32 project.
+Asset type: beginner electronics breadboard wiring illustration for the Bus-Bro ESP32 project.
 Create a clean, high-resolution landscape instructional image on a warm white background. Title: "ESP32 → OLED: four-wire breadboard setup". Show a recognizable classic ESP-WROOM-32 development board with a metal radio shield and USB connector on the LEFT, a white solderless breadboard laid horizontally in the CENTER/RIGHT, and a small blue 0.96-inch 128×64 I²C OLED module plugged into that breadboard. Slight top-down technical illustration with crisp legible labels, not a photographic jumble.
 
 Electrical accuracy is essential:

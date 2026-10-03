@@ -6,7 +6,7 @@ let receivedAt = 0, transportFailed = false, requestGeneration = 0, ready = fals
 async function api(path, body) {
   const response = await fetch(path, {method: body === undefined ? "GET" : "POST", headers: body === undefined ? {} : {"Content-Type": "application/json"}, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store", signal: AbortSignal.timeout(15000)});
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Your buddy couldn’t connect. Try again.");
+  if (!response.ok) throw new Error(data.error || "Your bro couldn’t connect. Try again.");
   return data;
 }
 function error(message = "") { $("error").textContent = message; $("error").hidden = !message; }
@@ -72,7 +72,7 @@ $("locate").addEventListener("click", () => action($("locate"), async () => {
 $("end").addEventListener("click", () => action($("end"), async () => accept(await api("/api/end", {}))));
 $("device-button").addEventListener("click", () => action($("device-button"), async () => accept(await api("/api/toggle", {}))));
 document.querySelectorAll("[data-scenario]").forEach(button => button.addEventListener("click", () => action(button, async () => {
-  if (!state?.active) throw new Error("Start a demo trip to try your buddy’s expressions.");
+  if (!state?.active) throw new Error("Start a demo trip to try your bro’s expressions.");
   accept(await api("/api/demo", {scenario: button.dataset.scenario}));
   document.querySelectorAll("[data-scenario]").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
 })));
@@ -97,10 +97,10 @@ function paint() {
   if (s.active) {
     if (s.stale) { title = "Let’s check again."; tag = "CONNECTION PAUSED"; description = "These estimates are unverified. Check before heading out."; }
     else if (!s.arrivals.length) { title = "Keeping an eye out."; tag = "NO PREDICTIONS YET"; description = "No predictions available. Service may still be running."; }
-    else { title = s.leave_in_seconds <= 0 ? "Time to head out!" : `Leave in ${minutes(s.leave_in_seconds)} min.`; tag = s.mood === "relaxed" ? "A LITTLE TIME TO YOURSELF" : s.mood === "soon" ? "SHOES ON, ALMOST TIME" : "LET’S CATCH THAT BUS"; description = `${s.walk_minutes} min walk + ${s.buffer_minutes} min buffer. ${s.mood === "relaxed" ? "You’ve got a moment." : s.mood === "soon" ? "Your buddy is getting ready." : "Your planned departure time is here."}`; }
+    else { title = s.leave_in_seconds <= 0 ? "Time to head out!" : `Leave in ${minutes(s.leave_in_seconds)} min.`; tag = s.mood === "relaxed" ? "A LITTLE TIME TO YOURSELF" : s.mood === "soon" ? "SHOES ON, ALMOST TIME" : "LET’S CATCH THAT BUS"; description = `${s.walk_minutes} min walk + ${s.buffer_minutes} min buffer. ${s.mood === "relaxed" ? "You’ve got a moment." : s.mood === "soon" ? "Your bro is getting ready." : "Your planned departure time is here."}`; }
   }
-  $("buddy-title").textContent = title; $("mood-tag").textContent = tag; $("buddy-description").textContent = description;
-  document.querySelector(".buddy-panel").dataset.mood = s.mood;
+  $("bro-title").textContent = title; $("mood-tag").textContent = tag; $("bro-description").textContent = description;
+  document.querySelector(".bro-panel").dataset.mood = s.mood;
   ["next-arrival", "following-arrival"].forEach((id, i) => {
     $(id).replaceChildren(document.createTextNode(s.stale || !s.arrivals[i] ? "—" : String(minutes(s.arrivals[i].in_seconds))));
     const unit = document.createElement("small"); unit.textContent = s.arrivals[i]?.kind === "scheduled" ? " min · sched." : " min"; $(id).append(unit);
@@ -128,9 +128,9 @@ function drawOLED(s, minutes) {
   c.fillStyle = "#d6e8ac";
   text(s.stale ? "OFFLINE" : !s.active ? "HELLO!" : !s.arrivals.length ? "WAITING" : s.leave_in_seconds <= 0 ? "LET'S GO" : "LEAVE IN", 57, 25, 7);
   text(s.stale ? "--" : !s.active ? "^_^" : !s.arrivals.length ? "--" : s.leave_in_seconds <= 0 ? "NOW" : `${minutes(s.leave_in_seconds)}m`, 57, 43, 17);
-  text(s.active && !s.stale && s.arrivals.length ? `BUS ${minutes(s.arrivals[0].in_seconds)}m` : "BUS BUDDY", 57, 52, 7);
+  text(s.active && !s.stale && s.arrivals.length ? `BUS ${minutes(s.arrivals[0].in_seconds)}m` : "BUS-BRO", 57, 52, 7);
   text(s.mode === "demo" ? "DEMO / SAMPLE TIMES" : s.stale ? "STALE / CHECK PHONE" : s.active ? s.stop.name.slice(0, 25).toUpperCase() : "START ON YOUR PHONE", 1, 63, 6);
-  $("oled").setAttribute("aria-label", `${s.mode === "demo" ? "Demo. " : ""}71B toward ${s.destination}. ${$("buddy-title").textContent}`);
+  $("oled").setAttribute("aria-label", `${s.mode === "demo" ? "Demo. " : ""}71B toward ${s.destination}. ${$("bro-title").textContent}`);
 }
 
 async function connect() {
@@ -157,7 +157,7 @@ document.addEventListener("visibilitychange", refresh);
 setInterval(refresh, 15000); setInterval(paint, 1000);
 paint();
 if (location.protocol === "file:") {
-  error("This page needs the local Bus Buddy service. Start it with python3 -m server.app, then ");
+  error("This page needs the local Bus-Bro service. Start it with python3 -m server.app, then ");
   const link = document.createElement("a"); link.href = "http://127.0.0.1:8765"; link.textContent = "open the working demo →"; $("error").append(link);
   document.querySelectorAll("button, input").forEach(el => { el.disabled = true; });
 } else connect().catch(e => error(e.message));

@@ -1,4 +1,4 @@
-"""Dependency-free, single-owner Bus Buddy prototype. Run: python3 -m server.app."""
+"""Dependency-free, single-owner Bus-Bro prototype. Run: python3 -m server.app."""
 import argparse
 import ipaddress
 import json
@@ -36,7 +36,7 @@ def direction_of(data):
     return direction
 
 
-class Buddy:
+class BusBro:
     def __init__(self, provider, clock=time.time):
         self.provider, self.clock = provider, clock
         self.direction = "downtown"
@@ -143,15 +143,15 @@ def credentials(path):
 class Server(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, address, buddy, tokens, public_origin=""):
-        self.buddy, self.tokens, self.public_origin = buddy, tokens, public_origin.rstrip("/")
+    def __init__(self, address, bro, tokens, public_origin=""):
+        self.bro, self.tokens, self.public_origin = bro, tokens, public_origin.rstrip("/")
         self.sessions = {}
         self.login_attempts = {}
         super().__init__(address, Handler)
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "BusBuddy/0.1"
+    server_version = "BusBro/0.1"
 
     def log_message(self, *_):
         pass  # Never log request bodies, tokens, or coordinates.
@@ -191,7 +191,7 @@ class Handler(BaseHTTPRequestHandler):
         cookie = SimpleCookie()
         try:
             cookie.load(self.headers.get("Cookie", ""))
-            session = cookie.get("buddy_session")
+            session = cookie.get("bro_session")
             if session and self.server.sessions.get(session.value, 0) > time.time():
                 return "owner"
         except Exception:
@@ -206,24 +206,24 @@ class Handler(BaseHTTPRequestHandler):
         key = secrets.token_urlsafe(32)
         self.server.sessions[key] = now + 86400
         secure = "; Secure" if self.server.public_origin.startswith("https:") else ""
-        self.reply(200, {"ok": True}, cookie=f"buddy_session={key}; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400{secure}")
+        self.reply(200, {"ok": True}, cookie=f"bro_session={key}; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400{secure}")
 
     def do_GET(self):
         path = urlsplit(self.path).path
         if path == "/api/info":
-            return self.reply(200, {"mode": self.server.buddy.provider.mode, "authenticated": self.role() == "owner", "local": self.local()})
+            return self.reply(200, {"mode": self.server.bro.provider.mode, "authenticated": self.role() == "owner", "local": self.local()})
         if path.startswith("/api/"):
             role = self.role()
             if not role:
                 return self.reply(401, {"error": "Pair this browser using your owner token."})
             try:
-                with self.server.buddy.lock:
+                with self.server.bro.lock:
                     if path == "/api/state":
                         if role == "device":
-                            self.server.buddy.device_seen = self.server.buddy.clock()
-                        return self.reply(200, self.server.buddy.snapshot())
+                            self.server.bro.device_seen = self.server.bro.clock()
+                        return self.reply(200, self.server.bro.snapshot())
                     if path == "/api/catalog" and role == "owner":
-                        return self.reply(200, {"directions": self.server.buddy.provider.catalog()})
+                        return self.reply(200, {"directions": self.server.bro.provider.catalog()})
             except TransitError as error:
                 return self.reply(503, {"error": str(error)})
             return self.reply(404, {"error": "Not found."})
@@ -265,24 +265,24 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(401, {"error": "Pair this browser first."})
         if role == "device" and path != "/api/toggle":
             return self.reply(403, {"error": "This action needs the paired phone."})
-        buddy = self.server.buddy
+        bro = self.server.bro
         try:
-            with buddy.lock:
+            with bro.lock:
                 if path == "/api/nearby":
-                    result = buddy.nearby(data)
+                    result = bro.nearby(data)
                 elif path == "/api/trip":
-                    result = buddy.start(data)
+                    result = bro.start(data)
                 elif path == "/api/end":
-                    result = buddy.end()
+                    result = bro.end()
                 elif path == "/api/toggle":
-                    result = buddy.toggle()
-                elif path == "/api/demo" and buddy.provider.mode == "demo":
+                    result = bro.toggle()
+                elif path == "/api/demo" and bro.provider.mode == "demo":
                     scenario = data.get("scenario")
                     if scenario not in ("relaxed", "soon", "leave", "offline", "empty"):
                         raise InputError("Unknown demo scenario.")
-                    buddy.provider.reset(scenario)
-                    buddy.last_attempt.clear()
-                    result = buddy.snapshot()
+                    bro.provider.reset(scenario)
+                    bro.last_attempt.clear()
+                    result = bro.snapshot()
                 else:
                     return self.reply(404, {"error": "Not found."})
             self.reply(200, result)
@@ -297,7 +297,7 @@ def main():
     parser.add_argument("--mode", choices=("demo", "live"), default="demo")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
-    parser.add_argument("--public-origin", default=os.environ.get("BUDDY_PUBLIC_ORIGIN", ""))
+    parser.add_argument("--public-origin", default=os.environ.get("BUS_BRO_PUBLIC_ORIGIN", ""))
     args = parser.parse_args()
     if args.public_origin and not args.public_origin.startswith("https://"):
         parser.error("--public-origin must be the HTTPS URL serving the phone page.")
@@ -305,9 +305,9 @@ def main():
         provider = DemoProvider() if args.mode == "demo" else PRTProvider()
     except TransitError as error:
         parser.error(str(error))
-    server = Server((args.host, args.port), Buddy(provider), credentials(ROOT / ".busbuddy" / "credentials.json"), args.public_origin)
-    print(f"Bus Buddy ({args.mode}) → http://{args.host}:{args.port}", flush=True)
-    print("Private owner/device tokens: .busbuddy/credentials.json. Trip state lives only in memory.", flush=True)
+    server = Server((args.host, args.port), BusBro(provider), credentials(ROOT / ".bus-bro" / "credentials.json"), args.public_origin)
+    print(f"Bus-Bro ({args.mode}) → http://{args.host}:{args.port}", flush=True)
+    print("Private owner/device tokens: .bus-bro/credentials.json. Trip state lives only in memory.", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

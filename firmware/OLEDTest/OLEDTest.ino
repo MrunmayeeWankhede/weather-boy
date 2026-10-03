@@ -55,7 +55,7 @@ void setup() {
   Wire.begin(SDA_PIN, SCL_PIN);
   Wire.setClock(100000);
   Wire.setTimeOut(50);
-  Serial.println("Bus Buddy OLED test. No WiFi, API key or buttons needed.");
+  Serial.println("Bus-Bro OLED test. No WiFi, API key or buttons needed.");
   scanBus();
 }
 
@@ -70,7 +70,7 @@ void loop() {
     display->clearBuffer();
     display->drawFrame(0, 0, 128, 64);
     display->setFont(u8g2_font_5x7_tr);
-    display->drawStr(7, 11, "HELLO, BUS BUDDY!");
+    display->drawStr(7, 11, "HELLO, BUS-BRO!");
     display->drawStr(7, 24, driverName);
     display->drawStr(7, 35, "128 x 64");
     display->drawStr(7, 48, "USB SCREEN TEST");

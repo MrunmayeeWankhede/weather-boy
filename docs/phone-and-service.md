@@ -4,7 +4,7 @@ The iPhone supplies an explicit location snapshot to the service. The service fi
 
 ## Local Mac demo
 
-Run `python3 -m server.app --mode demo`, open `http://127.0.0.1:8765`, and start a sample trip. The Mac browser pairs automatically over loopback. For pairing another browser, use the **owner_token** in `.busbuddy/credentials.json`; use **device_token** only in the firmware. Do not share either token or commit `buddy_config.h`.
+Run `python3 -m server.app --mode demo`, open `http://127.0.0.1:8765`, and start a sample trip. The Mac browser pairs automatically over loopback. For pairing another browser, use the **owner_token** in `.bus-bro/credentials.json`; use **device_token** only in the firmware. Do not share either token or commit `bro_config.h`.
 
 ## Phone access
 
@@ -38,4 +38,4 @@ When using an iPhone hotspot, enable 2.4 GHz compatibility if needed by your ide
 
 ## Pairing reset
 
-Stop the service and move `.busbuddy/credentials.json` somewhere private to invalidate the old credentials. Restart to generate new tokens, then update the phone pairing and firmware configuration. Sessions are memory-only and restart clears them. Keep the retired file out of Git.
+Stop the service and move `.bus-bro/credentials.json` somewhere private to invalidate the old credentials. Restart to generate new tokens, then update the phone pairing and firmware configuration. Sessions are memory-only and restart clears them. Keep the retired file out of Git.

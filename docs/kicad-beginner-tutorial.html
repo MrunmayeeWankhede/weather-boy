@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your first Bus Buddy PCB — KiCad tutorial</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your first Bus-Bro PCB — KiCad tutorial</title><style>
 :root{--ink:#183d32;--muted:#5b6c63;--paper:#fbfaf5;--line:#dce4d9;--accent:#b74c24}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--paper);color:#263b32;font:17px/1.7 system-ui,-apple-system,sans-serif}
@@ -22,7 +22,7 @@ img{display:block;max-width:100%;height:auto;margin:28px 0;border-radius:12px}
 @media(max-width:720px){aside{position:static;width:auto;padding:22px}aside .toc{max-height:240px;overflow:auto;border-top:1px solid #496757}main{margin:0;padding:30px 20px}body{font-size:16px}h2{font-size:25px}h1{letter-spacing:-1px}th,td{padding:10px;min-width:110px}}
 @media print{body{background:white;font-size:10pt;line-height:1.45}aside,.actions,.eyebrow{display:none}main{margin:0;padding:0;max-width:none}h1{font-size:28pt}h2{font-size:18pt;margin:22pt 0 12pt;padding-top:12pt;break-after:avoid}h3{break-after:avoid;font-size:13pt}table{font-size:9pt}tr,img{break-inside:avoid}.table-wrap{overflow:visible}a{color:inherit}img{max-height:220mm;width:auto;margin:18pt auto}code{font-size:8pt}th,td{padding:7pt}.footer{font-size:8pt}@page{margin:16mm}}
 </style></head><body>
-<aside aria-label="Contents"><div class="brand">BUS BUDDY / BUILD GUIDE</div><h2>Your first PCB</h2><p>26 steps · KiCad 10 · Through-hole carrier<br>Parts, connections, layout, and assembly.</p><div class="toc">
+<aside aria-label="Contents"><div class="brand">BUS-BRO / BUILD GUIDE</div><h2>Your first PCB</h2><p>26 steps · KiCad 10 · Through-hole carrier<br>Parts, connections, layout, and assembly.</p><div class="toc">
 <ul>
 <li><a href="#1-what-you-are-going-to-build">1. What you are going to build</a></li>
 <li><a href="#2-the-seven-kicad-words-you-need">2. The seven KiCad words you need</a></li>
@@ -53,7 +53,7 @@ img{display:block;max-width:100%;height:auto;margin:28px 0;border-radius:12px}
 </ul>
 </div>
 </aside>
-<main><p class="eyebrow">FROM BREADBOARD TO YOUR OWN PCB</p><div class="actions"><button onclick="window.print()">Print / save as PDF</button><a href="kicad-beginner-tutorial.md">Markdown source</a><a href="https://github.com/American-Embedded/KiStack">KiStack reference</a></div><h1 id="your-first-bus-buddy-pcb">Your first Bus Buddy PCB</h1>
+<main><p class="eyebrow">FROM BREADBOARD TO YOUR OWN PCB</p><div class="actions"><button onclick="window.print()">Print / save as PDF</button><a href="kicad-beginner-tutorial.md">Markdown source</a><a href="https://github.com/American-Embedded/KiStack">KiStack reference</a></div><h1 id="your-first-bus-bro-pcb">Your first Bus-Bro PCB</h1>
 <h2 id="1-what-you-are-going-to-build">1. What you are going to build</h2>
 <p>You will design a <strong>carrier PCB</strong>: a board that holds your existing ESP32 development board and OLED, and replaces most of the breadboard wiring with copper connections. You will solder ordinary through-hole connectors to it. The small ESP32 chips, charger chips, and display electronics are already soldered to their premade boards.</p>
 <p>This tutorial uses <strong>KiCad 10</strong>, the current stable major version checked on October 1, 2026. KiCad 9 has a very similar workflow. Allow several sessions: measuring and breadboarding; drawing the schematic; laying out and checking the PCB; then assembly after manufacturing.</p>
@@ -122,7 +122,7 @@ img{display:block;max-width:100%;height:auto;margin:28px 0;border-radius:12px}
 <tr>
 <td>1</td>
 <td>Your existing ESP32 development board</td>
-<td>Runs Bus Buddy and Wi-Fi. Already includes its regulator, programming connector, and support circuitry.</td>
+<td>Runs Bus-Bro and Wi-Fi. Already includes its regulator, programming connector, and support circuitry.</td>
 </tr>
 <tr>
 <td>1</td>
@@ -399,9 +399,9 @@ img{display:block;max-width:100%;height:auto;margin:28px 0;border-radius:12px}
 <li>Download the stable version from <a href="https://www.kicad.org/download/">kicad.org/download</a>, choosing macOS for this computer. Follow its Mac installation instructions, including the symbol and footprint libraries.</li>
 <li>Open KiCad. At first-run setup choose fresh settings and <strong>Start with the built-in KiCad libraries</strong>.</li>
 <li>In the Project Manager, choose <strong>File → New Project</strong>. In KiCad 10 choose the Default template if prompted.</li>
-<li>Name it <code>BusBuddyCarrier</code>. Keep <strong>Create a new folder for the project</strong> enabled.</li>
+<li>Name it <code>BusBroCarrier</code>. Keep <strong>Create a new folder for the project</strong> enabled.</li>
 <li>Save it inside this project's folder, for example in a new <code>hardware</code> directory.</li>
-<li>You should see <code>BusBuddyCarrier.kicad_pro</code>, <code>.kicad_sch</code>, and <code>.kicad_pcb</code>. Keep them together.</li>
+<li>You should see <code>BusBroCarrier.kicad_pro</code>, <code>.kicad_sch</code>, and <code>.kicad_pcb</code>. Keep them together.</li>
 <li>Double-click <code>.kicad_sch</code> to open the Schematic Editor.</li>
 </ol>
 <p>Navigation: scroll to zoom; use the mouse's middle button to pan. On a trackpad, adjust <strong>KiCad → Preferences → Mouse and Touchpad</strong> if needed. Most editing shortcuts act on the item under your pointer. Press <strong>Esc twice</strong> to leave a drawing tool.</p>
@@ -707,7 +707,7 @@ img{display:block;max-width:100%;height:auto;margin:28px 0;border-radius:12px}
 <p>Save a PDF using <strong>File → Plot</strong> with PDF selected, or the schematic print workflow on your platform. Keep it for assembly. <a href="https://docs.kicad.org/10.0/en/eeschema/eeschema.html">Schematic Editor reference</a></p>
 <h2 id="12-bring-the-footprints-into-the-pcb-editor">12. Bring the footprints into the PCB Editor</h2>
 <ol>
-<li>Return to the KiCad Project Manager and open <code>BusBuddyCarrier.kicad_pcb</code>.</li>
+<li>Return to the KiCad Project Manager and open <code>BusBroCarrier.kicad_pcb</code>.</li>
 <li>Choose <strong>Tools → Update PCB from Schematic</strong>. Review the changes, click <strong>Update PCB</strong>, and close the dialog.</li>
 <li>The footprints may follow the pointer as a group. Click to place them on the canvas.</li>
 <li>Fine lines connecting pads are the <strong>ratsnest</strong>: connections still needing copper. These lines are not manufactured traces.</li>
@@ -824,7 +824,7 @@ img{display:block;max-width:100%;height:auto;margin:28px 0;border-radius:12px}
 <p>Select <code>F.Silkscreen</code>, then use the text tool. Use approximately 1.0 mm text height and 0.15 mm stroke as a starting point.</p>
 <p>Add:</p>
 <ul>
-<li><code>Bus Buddy Carrier — Rev A</code>.</li>
+<li><code>Bus-Bro Carrier — Rev A</code>.</li>
 <li><code>ESP32 ANTENNA →</code> and the correct insertion orientation.</li>
 <li>Each connector reference and a visible pin-1 mark.</li>
 <li>J3's <strong>actual</strong> OLED pin order.</li>
@@ -925,7 +925,7 @@ img{display:block;max-width:100%;height:auto;margin:28px 0;border-radius:12px}
 </ol>
 <p>For any firmware upload or serial debug session, first unplug ESP32 USB if present, switch off, <strong>remove JP1</strong>, then connect ESP32 USB. Never change wiring or insert/remove modules while powered.</p>
 <h2 id="24-read-battery-percentage-in-software">24. Read battery percentage in software</h2>
-<p>The carrier gives the ESP32 access to the gauge, but the current Bus Buddy sketch does not yet display real battery telemetry. PCB wiring alone does not add that feature.</p>
+<p>The carrier gives the ESP32 access to the gauge, but the current Bus-Bro sketch does not yet display real battery telemetry. PCB wiring alone does not add that feature.</p>
 <p>To test the gauge separately:</p>
 <ol>
 <li>In Arduino IDE's Library Manager, install <strong>Adafruit MAX1704X</strong>, including dependencies when prompted.</li>
@@ -935,7 +935,7 @@ img{display:block;max-width:100%;height:auto;margin:28px 0;border-radius:12px}
 <li>Upload, open Serial Monitor at the sketch's baud rate, and read <code>cellVoltage()</code> and <code>cellPercent()</code> output.</li>
 <li>An I²C scan should detect 0x36 as well as the OLED's address. If the gauge is missing, check battery connection, J5 order, VIN, Bat, and shared ground.</li>
 </ol>
-<p>Later, initialize the gauge once alongside the OLED and read it periodically in Bus Buddy. Clamp displayed percentage to 0–100 and show an unavailable state for read failures. The gauge's percentage is an estimate; it is not the battery's protection system. <a href="https://learn.adafruit.com/adafruit-max17048-lipoly-liion-fuel-gauge-and-battery-monitor/arduino">Adafruit Arduino guide</a></p>
+<p>Later, initialize the gauge once alongside the OLED and read it periodically in Bus-Bro. Clamp displayed percentage to 0–100 and show an unavailable state for read failures. The gauge's percentage is an estimate; it is not the battery's protection system. <a href="https://learn.adafruit.com/adafruit-max17048-lipoly-liion-fuel-gauge-and-battery-monitor/arduino">Adafruit Arduino guide</a></p>
 <h2 id="25-quick-troubleshooting">25. Quick troubleshooting</h2>
 <table>
 <thead>
@@ -1016,5 +1016,5 @@ img{display:block;max-width:100%;height:auto;margin:28px 0;border-radius:12px}
 <li><a href="https://www.adafruit.com/product/2011">Selected protected battery specifications</a></li>
 <li><a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html">Espressif antenna placement</a> and <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/api/i2c.html">I²C configuration</a></li>
 </ul>
-<p>The connection plan, tables, layout choices, and build sequence above are specific to this proposed Bus Buddy carrier. KiCad documentation is maintained by the KiCad Documentation Contributors; its published license options include CC BY 3.0 and GPL v3 or later.</p><div class="footer">Prepared for your ESP32 + ELEGOO OLED project · October 1, 2026 · Verify physical module dimensions before ordering.</div></main>
+<p>The connection plan, tables, layout choices, and build sequence above are specific to this proposed Bus-Bro carrier. KiCad documentation is maintained by the KiCad Documentation Contributors; its published license options include CC BY 3.0 and GPL v3 or later.</p><div class="footer">Prepared for your ESP32 + ELEGOO OLED project · October 1, 2026 · Verify physical module dimensions before ordering.</div></main>
 <script>document.querySelectorAll('table').forEach(t=>{const w=document.createElement('div');w.className='table-wrap';t.before(w);w.append(t)});const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}})},{rootMargin:'-5% 0px -75% 0px'});document.querySelectorAll('main h2').forEach(h=>observer.observe(h));</script></body></html>

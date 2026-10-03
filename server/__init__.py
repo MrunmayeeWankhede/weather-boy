@@ -1,1 +1,1 @@
-"""Bus Buddy's single-device prototype service."""
+"""Bus-Bro's single-device prototype service."""

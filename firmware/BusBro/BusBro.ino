@@ -6,8 +6,8 @@
 #include <U8g2lib.h>
 #include <Wire.h>
 #include <time.h>
-#if __has_include("buddy_config.h")
-#include "buddy_config.h"
+#if __has_include("bro_config.h")
+#include "bro_config.h"
 #else
 #include "config.example.h"
 #endif
@@ -116,7 +116,7 @@ void render() {
     small(!isActive ? "HELLO!" : offline ? "OFFLINE" : !hasPrediction ? "WAITING" : leave <= 0 ? "LET'S GO" : "LEAVE IN", 55, 24);
     String main = !isActive ? "^_^" : offline || !hasPrediction ? "--" : leave <= 0 ? "NOW" : String((leave + 59) / 60) + "m";
     screen->setFont(u8g2_font_helvB14_tr); screen->drawStr(55, 44, main.c_str());
-    small(isActive && !offline && hasPrediction ? String("BUS ") + max(0L, (next + 59) / 60) + "m" : "BUS BUDDY", 55, 53);
+    small(isActive && !offline && hasPrediction ? String("BUS ") + max(0L, (next + 59) / 60) + "m" : "BUS-BRO", 55, 53);
   }
   small(demo ? (isActive && offline ? "DEMO / OFFLINE" : "DEMO / SAMPLE TIMES") : !isActive ? "START ON YOUR PHONE" : offline ? "STALE / CHECK PHONE" : String("Updated ") + (sourceAge + elapsed) + "s ago", 0, 63);
   screen->sendBuffer();
@@ -141,7 +141,7 @@ void handleButton() {
 void setup() {
   Serial.begin(115200);
   if (!HARDWARE_CONFIRMED || OLED_SDA < 0 || OLED_SCL < 0 || OLED_SDA == OLED_SCL || OLED_ADDRESS < 8 || OLED_ADDRESS > 119 || (OLED_CONTROLLER != 1 && OLED_CONTROLLER != 2) || !strlen(WIFI_SSID) || !strlen(DEVICE_TOKEN) || !strlen(SERVICE_URL)) {
-    Serial.println("Bus Buddy: configure verified board, display, pins, WiFi and service in buddy_config.h. No peripherals started.");
+    Serial.println("Bus-Bro: configure verified board, display, pins, WiFi and service in bro_config.h. No peripherals started.");
     return;
   }
   if (OLED_CONTROLLER == 1) screen = new U8G2_SSD1306_128X64_NONAME_F_HW_I2C(U8G2_R0, U8X8_PIN_NONE, OLED_SCL, OLED_SDA);

@@ -30,7 +30,7 @@ This test needs no Wi-Fi, API key or server.
 2. In Arduino IDE, install the **esp32 by Espressif Systems** board package, select **ESP32 Dev Module**, and select the newly appearing USB serial port. No matching ESP32 port was connected during software preparation.
 3. Install **U8g2 by oliver** in Library Manager and open `firmware/OLEDTest/OLEDTest.ino`.
 4. Upload. Open Serial Monitor at **115200 baud**. Send **r** to repeat the address scan if the initial output was missed.
-5. If it finds one candidate at `0x3C` or `0x3D`, send **1** to try SSD1306. Look for “HELLO, BUS BUDDY!”, a complete rectangular border and a blinking face. If the screen is blank/offset despite an I²C response, send **2** to try SH1106. Both are compatibility tests; the scan cannot identify the controller.
+5. If it finds one candidate at `0x3C` or `0x3D`, send **1** to try SSD1306. Look for “HELLO, BUS-BRO!”, a complete rectangular border and a blinking face. If the screen is blank/offset despite an I²C response, send **2** to try SH1106. Both are compatibility tests; the scan cannot identify the controller.
 6. Record which choice produces a correct image and the address printed in Serial Monitor. Use those values in the full firmware configuration.
 
 If the scan finds no device, unplug USB and check labels, connections and headers before retrying. If no USB serial port appears, check the data cable and identify the board's USB bridge before installing a driver. If an upload stays at “Connecting…”, hold the board's **BOOT** button while connecting and release when writing begins. Do not alter wiring while powered.
@@ -42,8 +42,8 @@ Optional command-line compile: change into `firmware`, then run `pio run -c plat
 1. Complete the standalone screen test above first.
 2. The optional `firmware/I2CScanner/I2CScanner.ino` is also preconfigured for SDA 21 / SCL 22 and prints seven-bit addresses at 115200 baud. It does not identify a controller.
 3. Install **U8g2** and **ArduinoJson 7** from Library Manager. The reference PlatformIO build pins U8g2 2.36.5 and ArduinoJson 7.3.1.
-4. Copy `firmware/BusBuddy/config.example.h` to `buddy_config.h` in the same directory. Enter verified controller (`1` SSD1306, `2` SH1106), pins, seven-bit address, Wi-Fi, service URL and the **device** token. Set `HARDWARE_CONFIRMED` only after checking the hardware.
-5. Open `BusBuddy.ino`, compile for the actual board, then upload over USB. Keep the service running. Start a demo trip on the companion page.
+4. Copy `firmware/BusBro/config.example.h` to `bro_config.h` in the same directory. Enter verified controller (`1` SSD1306, `2` SH1106), pins, seven-bit address, Wi-Fi, service URL and the **device** token. Set `HARDWARE_CONFIRMED` only after checking the hardware.
+5. Open `BusBro.ino`, compile for the actual board, then upload over USB. Keep the service running. Start a demo trip on the companion page.
 6. Verify both direction labels, the selected stop, countdown, all demo moods, and connection loss. Remove network access and confirm no stale “leave now” advice remains. Verify reconnection.
 
 `firmware/platformio.ini` uses the generic classic ESP32 development-board target matching the reported module family. Verify the actual board's flash and upload settings before uploading. Building or uploading requires the relevant compiler, board support and libraries.

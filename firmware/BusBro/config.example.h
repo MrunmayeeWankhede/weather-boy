@@ -1,6 +1,6 @@
 #pragma once
 
-// Copy to buddy_config.h. User-reported board: classic ESP-WROOM-32 / ESP-32S.
+// Copy to bro_config.h. User-reported board: classic ESP-WROOM-32 / ESP-32S.
 // Match printed GPIO labels, not physical header positions. Test the OLED first.
 #define HARDWARE_CONFIRMED false
 #define OLED_CONTROLLER 0  // 1 = SSD1306, 2 = SH1106; identify yours first
@@ -13,7 +13,7 @@ static const char *WIFI_SSID = "";
 static const char *WIFI_PASSWORD = "";
 // Use a reachable service URL, without a trailing slash. localhost is NOT your Mac on an ESP32.
 static const char *SERVICE_URL = "";
-static const char *DEVICE_TOKEN = ""; // device_token from .busbuddy/credentials.json
+static const char *DEVICE_TOKEN = ""; // device_token from .bus-bro/credentials.json
 // HTTPS validates this root certificate. No insecure TLS fallback exists.
 static const char *SERVICE_ROOT_CA = "";
 // Only for a trusted local USB-powered prototype; HTTP exposes the device token on the LAN.

@@ -1,4 +1,4 @@
-.busbuddy/
+.bus*/
 __pycache__/
 .pytest_cache/
 .venv/
@@ -7,6 +7,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
-firmware/BusBuddy/buddy_config.h
+firmware/**/*_config.h
 *.log
 .DS_Store
