@@ -1,11 +1,9 @@
 # USB breadboard prototype
 
-## Your reported parts
+## The components I used
 
-- **Board:** ESP-WROOM-32 / ESP-32S development board, classic dual-core ESP32 with Wi-Fi and Bluetooth. Use the generic **ESP32 Dev Module** Arduino target initially. The marketplace title does not identify the clone's exact header layout, USB bridge, or flash capacity.
-- **Display:** ELEGOO 0.96-inch IIC/I²C OLED, 128 × 64, 3–5 V module supply. The description does not explicitly identify its controller or I²C address. The screen test below checks address and driver compatibility.
-
-The October 3 photo confirms a **Micro-USB Type-B** programming socket between the ESP32's EN and BOOT buttons. Use a data-capable Micro-USB cable with a connector or adapter matching your Mac. The user has assembled the wiring; the OLED address, working controller driver, and physical operation still need testing.
+- **Board:** ESP-WROOM-32 / ESP-32S development board, classic dual-core ESP32 with Wi-Fi and Bluetooth. Use the generic **ESP32 Dev Module** Arduino target initially. 
+- **Display:** ELEGOO 0.96-inch IIC/I²C OLED, 128 × 64, 3-5 V module supply.
 
 Use one board and one display. If both already have header pins soldered on, jumper wires/breadboard are enough for this stage. Follow the actual printed signal names; pin positions differ between modules.
 
