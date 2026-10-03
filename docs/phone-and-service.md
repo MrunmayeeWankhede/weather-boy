@@ -1,6 +1,6 @@
 # Phone, service and keychain connection
 
-The iPhone supplies an explicit location snapshot to the service. The service finds candidate 71B stops and the phone confirms the stop and walking time. The ESP32 then fetches the selected trip from the service. A hotspot gives internet access; it does not share GPS automatically.
+The iPhone supplies an explicit location snapshot to the service. The service finds candidate stops and the phone confirms the stop and walking time. The ESP32 then fetches the selected trip from the service. A hotspot gives internet access; it does not share GPS automatically.
 
 ## Local Mac demo
 
