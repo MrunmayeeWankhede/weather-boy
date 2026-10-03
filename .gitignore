@@ -1,0 +1,12 @@
+.busbuddy/
+__pycache__/
+.pytest_cache/
+.venv/
+.tools/
+.pio/
+.env
+.env.*
+!.env.example
+firmware/BusBuddy/buddy_config.h
+*.log
+.DS_Store

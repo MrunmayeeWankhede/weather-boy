@@ -1,0 +1,22 @@
+REJECTED DRAFT PROMPT: its output had incorrect wire paths. Use wiring-image-final-prompt.txt and esp32-oled-wiring.png instead.
+Generation method: built-in image_gen tool.
+
+Use case: scientific-educational
+Asset type: beginner electronics breadboard wiring illustration for the Bus Buddy ESP32 project.
+Create a clean, high-resolution landscape instructional image on a warm white background. Title: "ESP32 → OLED: four-wire breadboard setup". Show a recognizable classic ESP-WROOM-32 development board with a metal radio shield and USB connector on the LEFT, a white solderless breadboard laid horizontally in the CENTER/RIGHT, and a small blue 0.96-inch 128×64 I²C OLED module plugged into that breadboard. Slight top-down technical illustration with crisp legible labels, not a photographic jumble.
+
+Electrical accuracy is essential:
+The ONLY four circuits are black ESP32 GND → OLED GND; red ESP32 3V3 → OLED VCC; blue ESP32 GPIO22 → OLED SCL; green ESP32 GPIO21 → OLED SDA.
+Use four clearly separated insulated jumper wires in these exact colors. The ESP32 sits BESIDE the breadboard (not covering all usable sockets). Show female jumper connectors at its labeled male header pins and male ends in breadboard holes.
+The breadboard is rotated horizontally: numbered terminal strips run left-to-right; each strip has five internally connected holes a,b,c,d,e running top-to-bottom above the center channel. OLED's four header pins plug into a10, a11, a12, a13, each in a DIFFERENT numbered strip. Illustration-only OLED pin order left to right: GND, VCC, SCL, SDA. Black jumper lands in e10, red in e11, blue in e12, green in e13. Light subtle vertical shaded bands identify each independent five-hole strip, showing how each jumper shares ONE strip with its corresponding OLED header pin. Never connect neighboring numbered strips together. Highlight tiny clean metal contact lines vertically only within each group a–e. No wire uses a power rail or crosses the center trench electrically. Unused power rails may be omitted to keep it clear. Ensure jumper tips visibly terminate in the actual e10/e11/e12/e13 sockets and OLED pins in a10/a11/a12/a13 sockets. The OLED module body sits above its header, leaving the shared e sockets visible.
+
+Use large explicit callouts on ESP32 for 3V3, GND, GPIO21 (SDA), GPIO22 (SCL), pointing to each wire origin. Only these relevant labels need emphasis; do not invent a detailed universal physical pinout.
+Add a compact color-coded connection key:
+"Black: GND → GND"
+"Red: 3V3 → VCC"
+"Blue: GPIO22 → SCL"
+"Green: GPIO21 → SDA"
+Add a small breadboard explanation: "Same numbered strip = connected (a–e). Different strips = separate."
+Bottom note verbatim: "Unplug USB before wiring. Use 3V3, not 5V."
+Second bottom note: "Illustrative pin positions. Follow the labels printed on YOUR boards; OLED pin order can differ."
+Do not imply this is a photo of the user's exact boards. No battery, resistors, LED, button, motor, extra wires, or ESP32-to-5V connection. No connections among the four signal strips. Avoid tiny decorative text. Make the four paths easy for a beginner to trace.
