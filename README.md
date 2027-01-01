@@ -1,4 +1,4 @@
-# Weather Boy 🧥
+# Weather Boy 
 
 A tiny screen that tells me what to wear, so I don't have to look at my phone while getting ready.
 
@@ -60,5 +60,3 @@ The diagram shows the four screen wires. The D4 tap wire is extra. Here's mine, 
 - **Blank screen:** check the wiring, then run `firmware/I2CScanner/` to find the screen's address. This code expects `0x3C`.
 
 Weather data comes from [Open-Meteo](https://open-meteo.com/), which doesn't need an API key for this.
-
-This started out as Bus-Bro, a bus countdown. That version is still in the Git history.
