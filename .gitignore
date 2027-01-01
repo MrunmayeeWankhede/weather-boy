@@ -1,3 +1,4 @@
+# Private: WiFi details, and old tokens in .bus-bro/
 .bus*/
 __pycache__/
 .pytest_cache/

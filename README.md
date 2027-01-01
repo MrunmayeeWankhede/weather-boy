@@ -1,71 +1,62 @@
-# Bus-Bro 🚌
+# Weather Boy 🧥
 
-A tiny pixel friend so I don't have to look at my phone every 5 seconds ehile getting ready.
+A tiny screen that tells me what to wear, so I don't have to look at my phone while getting ready.
 
-**Do I have time, or should I put my shoes on??!!**
-
-Bus-Bro pairs an ESP32 and a little OLED screen with a browser companion. Pick a stop, set my walking time, and watch bus-bro go from a relaxed smile to an enthusiastic “let’s go!” as my departure gets closer.
-
-This is a just-for-fun electronics project: part useful gadget, part excuse to give a small screen a personality.
-
-## Bus-bro has:
-
-- **A face with feelings.** Different expressions for plenty of time, almost time, time to leave, and an offline connection.
-- **A countdown that includes the walk.** Add a little buffer so I can leave without the last-second scramble.
-- **A companion in your browser.** Choose a stop, start a trip, and preview the tiny display.
-- **A playground for every mood.** 5 sample situations, including missing arrivals and going offline.
-- **A little hardware adventure.** Breadboard wires, an ESP32, and a 128 × 64 OLED bring the character off the screen.
-
-## Take it for a spin
-
-If you want to make your own bus-bro, you can try the browser demo before plugging in any electronics. It uses fictional stops and sample arrivals, so no transit API key is needed.
-
-With Python 3.10 or newer, run this from the repository folder:
-
-```sh
-python3 -m server.app --mode demo
-```
-
-Open **http://127.0.0.1:8765** in your browser. Choose a sample stop, confirm your walking time, and hit **Start demo trip**. Then try the scenario buttons and see how your bro reacts.
-
-Press **Control-C** in the terminal when you’re done. The demo’s yellow keychain enclosure is a visual concept; the physical prototype currently uses USB power.
-
-## Bring the pixels to life
-
-The hardware prototype uses an ESP32 development board and a four-pin I²C OLED. Start with the [wiring and screen-test guide](docs/hardware.md), then upload the standalone screen test to say hello to your bro.
-
-The display controller and address must be checked on the actual screen before configuring the full firmware. Hardware upload and physical operation are still waiting for their first test.
-
-## What’s in the box?
-
-| Folder | The fun bit |
-|---|---|
-| `web/` | The companion page, character moods, and OLED preview. |
-| `server/` | The Python service, demo arrivals, and live-transit adapter. |
-| `firmware/BusBro/` | The ESP32 sketch that puts your bro on the OLED. |
-| `firmware/OLEDTest/` | A first “hello” for the screen. |
-| `firmware/I2CScanner/` | A helper for finding the display’s I²C address. |
-| `tests/` | Checks that the countdown and service behave themselves. |
-| `docs/` | Wiring, pairing, setup, and build notes. |
-
-The countdown follows one simple idea:
+Tap the wire and it shows something like:
 
 ```text
-Time until leaving = predicted arrival − walking time − extra buffer
+Wear coat
+Dry for 12 hours
+Feels like 1 C
+4 C now
 ```
 
-When data is missing or stale, the bro shows an unavailable state. Live transit access still needs credentials and verification; the demo stays clearly labeled as a demo.
+If rain or snow is likely in the next 12 hours, it says **Umbrella!** or **Snow!** and when it's coming. After 15 seconds the screen goes blank again.
 
-## Keep your bro’s secrets
+## What you need
 
-Pairing tokens live in `.bus-bro/`, and your personal firmware settings belong in `bro_config.h`. Both are excluded from Git, along with local environment files and build artifacts. Keep Wi-Fi passwords and API keys out of committed files.
+- A classic ESP32 development board (mine is a 30-pin one with an ESP-WROOM-32 style chip)
+- A 0.96-inch 128 × 64 I²C OLED with an SSD1306 controller
+- A breadboard and 5 jumper wires
+- A USB cable that carries data, not just power
 
-See [phone and service setup](docs/phone-and-service.md) for pairing and [live-data setup](docs/live-data.md) when you’re ready to connect real predictions.
+## Wiring
 
-## Give it a checkup
+**Unplug USB first.** Go by the labels printed on your boards, because pin positions vary.
 
-```sh
-python3 -m unittest discover -s tests -v
-```
+| ESP32 | Goes to |
+|---|---|
+| 3V3 | Screen VCC |
+| GND | Screen GND |
+| D22 | Screen SCL |
+| D21 | Screen SDA |
+| D4 | Nothing. The loose end of this wire is the tap spot |
 
-Honestly, I just wanted to make a fun project that could maybeeeee help me out a bit hehe :D
+![ESP32 to OLED connections](docs/esp32-oled-wiring.png)
+
+The picture shows the four screen wires. The D4 tap wire is extra.
+
+## Setup
+
+1. In Arduino IDE, install the **esp32 by Espressif Systems** boards, plus the **Adafruit SSD1306** (with its dependencies) and **ArduinoJson 7** libraries.
+2. In `firmware/WeatherBoy/`, copy `my_config.example.h` to `my_config.h`. Put your WiFi details, latitude, longitude and timezone in the copy.
+3. Open `WeatherBoy.ino`, pick **ESP32 Dev Module** and your board's USB port, then upload.
+4. Keep your hand off the tap wire until the screen says **Tap me**. It's learning what "not touched" looks like.
+
+`my_config.h` is ignored by Git, so your WiFi password stays on your computer.
+
+## Make it yours
+
+- **Outfits:** change the temperatures in `outfit()`. They use the "feels like" temperature.
+- **Umbrella warnings:** change `RAIN_PERCENT`.
+- **Tap sensitivity:** change `0.6` in `setup()`. Use a higher number if it ignores taps, or a lower one if it goes off by itself.
+
+## If something's wrong
+
+- **Upload stuck on `Connecting....`:** check that the port isn't a Bluetooth one, then hold **BOOT** until writing starts.
+- **No WiFi:** the ESP32 only uses 2.4GHz networks, and this code doesn't support networks that need a username.
+- **Blank screen:** check the wiring, then run `firmware/I2CScanner/` to find the screen's address. This code expects `0x3C`.
+
+Weather data comes from [Open-Meteo](https://open-meteo.com/), which doesn't need an API key for this.
+
+This started out as Bus-Bro, a bus countdown. That version is still in the Git history.
