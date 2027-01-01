@@ -57,6 +57,6 @@ The diagram shows the four screen wires. The D4 tap wire is extra. Here's mine, 
 
 - **Upload stuck on `Connecting....`:** check that the port isn't a Bluetooth one, then hold **BOOT** until writing starts.
 - **No WiFi:** the ESP32 only uses 2.4GHz networks, and this code doesn't support networks that need a username.
-- **Blank screen:** check the wiring, then run `firmware/I2CScanner/` to find the screen's address. This code expects `0x3C`.
+- **Blank screen:** check the wiring first. If that's fine, change `0x3C` in `setup()` to `0x3D`, which some screens use.
 
 Weather data comes from [Open-Meteo](https://open-meteo.com/), which doesn't need an API key for this.
