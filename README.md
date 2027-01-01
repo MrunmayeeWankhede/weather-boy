@@ -34,7 +34,9 @@ If rain or snow is likely in the next 12 hours, it says **Umbrella!** or **Snow!
 
 ![ESP32 to OLED connections](docs/esp32-oled-wiring.png)
 
-The picture shows the four screen wires. The D4 tap wire is extra.
+The diagram shows the four screen wires. The D4 tap wire is extra. Here's mine, all wired up:
+
+![The finished Weather Boy on a breadboard, with the screen saying Wear coat](docs/weather-boy.jpg)
 
 ## Setup
 
