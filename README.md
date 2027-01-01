@@ -32,10 +32,6 @@ If rain or snow is likely in the next 12 hours, it says **Umbrella!** or **Snow!
 | D21 | Screen SDA |
 | D4 | Nothing. The loose end of this wire is the tap spot |
 
-![ESP32 to OLED connections](docs/esp32-oled-wiring.png)
-
-The diagram shows the four screen wires. The D4 tap wire is extra. Here's mine, all wired up:
-
 ![The finished Weather Boy on a breadboard, with the screen saying Wear coat](docs/weather-boy.jpg)
 
 ## Setup
